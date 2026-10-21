@@ -46,9 +46,12 @@ class Config:
     # capacity; without an alternate, every story silently falls back to a
     # placeholder summary and the digest goes out empty. Google routes retired
     # IDs to their successor (3.7 -> 3.8, 3.5 -> 3.6), so an alternate only
-    # helps if it is a distinct model.
+    # helps if it is a distinct model, and a Flash-Lite model is the likeliest
+    # to have capacity when the Flash line is overloaded.
     gemini_fallback_models_raw: str = field(
-        default_factory=lambda: os.getenv("GEMINI_FALLBACK_MODELS", "gemini-3.6-flash")
+        default_factory=lambda: os.getenv(
+            "GEMINI_FALLBACK_MODELS", "gemini-3.6-flash,gemini-3.5-flash-lite"
+        )
     )
 
     # --- Email (Gmail SMTP) ---

@@ -5,6 +5,28 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.3] - 2026-10-21
+
+### Fixed
+
+- The workflow now passes the same fallback chain as the code default. v1.2.2
+  changed only the default in `src/config.py`, but `daily-digest.yml` supplies
+  its own value for `GEMINI_FALLBACK_MODELS`, so CI kept running the old
+  `gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash` chain. Google routes
+  those to `gemini-3.8-flash` and `gemini-3.6-flash`, so each failing batch
+  called two models four times, and on 2026-10-21 that exhausted the free-tier
+  limit of 5 requests per minute on `gemini-3.6-flash` (`429
+  RESOURCE_EXHAUSTED`).
+
+### Changed
+
+- `GEMINI_FALLBACK_MODELS` now defaults to `gemini-3.6-flash,gemini-3.5-flash-lite`.
+  On 2026-10-20 and 2026-10-21 every batch failed with `503`/`504` across the
+  whole Flash line and the digest went out with `(summary unavailable)`
+  placeholders. `gemini-3.5-flash-lite` is a distinct, Stable, free-tier model,
+  so it is the alternate most likely to have capacity when the Flash models are
+  overloaded.
+
 ## [1.2.2] - 2026-10-10
 
 ### Changed
@@ -183,6 +205,7 @@ Initial release: a completely free, self-hosted daily Hacker News email digest.
 - `src/list_models.py` helper to list the Gemini models available to your API key.
 - Sample rendered digest and a screenshot in `docs/`.
 
+[1.2.3]: https://github.com/pyxelr/hackernews-daily-digest/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/pyxelr/hackernews-daily-digest/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/pyxelr/hackernews-daily-digest/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/pyxelr/hackernews-daily-digest/compare/v1.1.0...v1.2.0

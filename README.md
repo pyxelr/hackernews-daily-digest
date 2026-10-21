@@ -190,7 +190,7 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 |----------|---------|-------------|
 | `GEMINI_API_KEY` | — | Gemini API key (required) |
 | `GEMINI_MODEL` | `gemini-3.8-flash` | Model used for summaries |
-| `GEMINI_FALLBACK_MODELS` | `gemini-3.6-flash` | Comma-separated models tried in order if the above is unavailable |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.6-flash,`<br>`gemini-3.5-flash-lite` | Comma-separated models tried in order if the above is unavailable |
 | `GMAIL_USERNAME` | — | Sender Gmail address |
 | `GMAIL_APP_PASSWORD` | — | Gmail app password |
 | `RECIPIENTS` | sender | Comma-separated recipients |
@@ -219,7 +219,7 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 - **Some summaries say `(summary unavailable)`?** The models were unreachable for
   that batch, usually a sustained `503` while Google rebalances capacity. This tends to
   hit the whole Flash line at once rather than a single ID, so `GEMINI_FALLBACK_MODELS`
-  lists an alternate model and the run switches to it. `MAX_RETRIES` is deliberately low
+  lists alternate models and the run walks down them. `MAX_RETRIES` is deliberately low
   (2): a model answering `503` for capacity will not recover in the seconds a retry
   waits, so moving to the next model beats hammering the current one. If every model is
   down, the digest still sends with placeholders rather than failing.
